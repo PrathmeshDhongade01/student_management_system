@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Management System</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <h1>Student <span>Management System</span></h1>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ===== Stats ===== -->
+    <section class="stats">
+      <div class="stat-box">
+        <h3 id="totalStudents">0</h3>
+        <p>Total Students</p>
+      </div>
+      <div class="stat-box">
+        <h3 id="totalCourses">0</h3>
+        <p>Courses</p>
+      </div>
+      <div class="stat-box">
+        <h3 id="avgYear">-</h3>
+        <p>Most Common Year</p>
+      </div>
+    </section>
+
+    <!-- ===== Add / Edit Form ===== -->
+    <section class="form-card">
+      <h2 id="formTitle">Add New Student</h2>
+      <form id="studentForm">
+        <input type="hidden" id="studentId">
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="e.g. Prathmesh Sharma" required>
+          </div>
+          <div class="form-group">
+            <label for="rollNo">Roll No.</label>
+            <input type="text" id="rollNo" placeholder="e.g. CE-045" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="course">Course</label>
+            <select id="course" required>
+              <option value="" disabled selected>Select course</option>
+              <option>Computer Engineering</option>
+              <option>Mechanical Engineering</option>
+              <option>Civil Engineering</option>
+              <option>Business Administration</option>
+              <option>Computer Science</option>
+              <option>Commerce</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="year">Year</label>
+            <select id="year" required>
+              <option value="" disabled selected>Select year</option>
+              <option>1st Year</option>
+              <option>2nd Year</option>
+              <option>3rd Year</option>
+              <option>4th Year</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="student@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" placeholder="10-digit number" pattern="[0-9]{10}" required>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="submitBtn">Add Student</button>
+          <button type="button" class="btn btn-secondary" id="cancelEditBtn" style="display:none;">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== Search / Filter ===== -->
+    <section class="table-card">
+      <div class="table-toolbar">
+        <h2>Student Records</h2>
+        <div class="toolbar-controls">
+          <input type="text" id="searchInput" placeholder="Search by name or roll no...">
+          <select id="filterCourse">
+            <option value="">All Courses</option>
+            <option>Computer Engineering</option>
+            <option>Mechanical Engineering</option>
+            <option>Civil Engineering</option>
+            <option>Business Administration</option>
+            <option>Computer Science</option>
+            <option>Commerce</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table id="studentTable">
+          <thead>
+            <tr>
+              <th>Roll No.</th>
+              <th>Name</th>
+              <th>Course</th>
+              <th>Year</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="studentTableBody">
+            <!-- Rows injected by JavaScript -->
+          </tbody>
+        </table>
+        <p id="emptyState" class="empty-state">No students added yet. Use the form above to add your first record.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Student Management System &mdash; data is saved in your browser only.</p>
+  </footer>
+
+  <!-- Delete confirmation modal -->
+  <div id="confirmModal" class="modal-overlay">
+    <div class="modal-box">
+      <p>Are you sure you want to delete this student record?</p>
+      <div class="modal-actions">
+        <button id="confirmDeleteBtn" class="btn btn-danger">Delete</button>
+        <button id="cancelDeleteBtn" class="btn btn-secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
